@@ -1,0 +1,23 @@
+{
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter_path": "checkpoints/smoke-run-r16/final",
+  "quantization": "4bit_nf4",
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "max_new_tokens": 200,
+  "n_prompts_measured": 10,
+  "n_warmup": 2,
+  "base": {
+    "n_measured": 10,
+    "mean_latency_s": 3.7331363099743613,
+    "p50_latency_s": 3.552468149922788,
+    "p95_latency_s": 4.534223500057124,
+    "mean_tokens_per_sec": 20.562962473233323
+  },
+  "finetuned": {
+    "n_measured": 10,
+    "mean_latency_s": 4.144536299991887,
+    "p50_latency_s": 4.085702099953778,
+    "p95_latency_s": 4.71959400002379,
+    "mean_tokens_per_sec": 14.146514239980023
+  }
+}

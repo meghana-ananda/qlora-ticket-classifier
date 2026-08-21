@@ -1,0 +1,77 @@
+{
+  "categories": [
+    "high_school_mathematics",
+    "college_biology",
+    "us_foreign_policy",
+    "professional_law",
+    "computer_security"
+  ],
+  "n_per_category": 5,
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter_path": "checkpoints/smoke-run-r16/final",
+  "base": {
+    "overall_accuracy": 0.6,
+    "overall_correct": 15,
+    "overall_n": 25,
+    "per_category": {
+      "high_school_mathematics": {
+        "correct": 2,
+        "n": 5,
+        "accuracy": 0.4
+      },
+      "college_biology": {
+        "correct": 4,
+        "n": 5,
+        "accuracy": 0.8
+      },
+      "us_foreign_policy": {
+        "correct": 3,
+        "n": 5,
+        "accuracy": 0.6
+      },
+      "professional_law": {
+        "correct": 1,
+        "n": 5,
+        "accuracy": 0.2
+      },
+      "computer_security": {
+        "correct": 5,
+        "n": 5,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "finetuned": {
+    "overall_accuracy": 0.6,
+    "overall_correct": 15,
+    "overall_n": 25,
+    "per_category": {
+      "high_school_mathematics": {
+        "correct": 2,
+        "n": 5,
+        "accuracy": 0.4
+      },
+      "college_biology": {
+        "correct": 4,
+        "n": 5,
+        "accuracy": 0.8
+      },
+      "us_foreign_policy": {
+        "correct": 3,
+        "n": 5,
+        "accuracy": 0.6
+      },
+      "professional_law": {
+        "correct": 1,
+        "n": 5,
+        "accuracy": 0.2
+      },
+      "computer_security": {
+        "correct": 5,
+        "n": 5,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "retention_delta": 0.0
+}

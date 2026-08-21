@@ -1,0 +1,53 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# PyTorch / Hugging Face
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+outputs/
+runs/
+logs/
+*.ckpt
+.cache/
+huggingface_cache/
+
+# LoRA / PEFT adapters (keep small final adapters intentionally if desired —
+# comment out the line below to track a specific trained adapter dir)
+adapters/
+
+# Weights & Biases
+wandb/
+
+# Datasets (raw/processed data artifacts — track via DVC/HF Hub instead)
+data/raw/
+data/processed/
+*.arrow
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Unrelated project sitting in this directory — not part of this repo
+causal_inference_lalonde/
+
+# Claude Code local settings — not project content
+.claude/

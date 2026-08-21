@@ -1,0 +1,17 @@
+{
+  "run_type": "finetuned_adapter",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter_path": "checkpoints/smoke-run-r16/final",
+  "val_file": "data/val.jsonl",
+  "n_examples_requested": 20,
+  "elapsed_seconds": 88.9,
+  "metrics": {
+    "n": 20,
+    "n_parsed": 20,
+    "parse_failure_rate": 0.0,
+    "department_accuracy": 1.0,
+    "urgency_f1_macro": 0.4090909090909091,
+    "safety_flag_recall": 0.8571428571428571,
+    "rouge_l_f1": 0.8320755241490536
+  }
+}

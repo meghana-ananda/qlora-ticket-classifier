@@ -1,0 +1,19 @@
+# Grid definition for scripts/run_sweep.py. Each combination of
+# lora_r_values x learning_rates becomes one training run, based on
+# base_config with those two values overridden (everything else — alpha,
+# target_modules, epochs, batch size, etc. — stays fixed so r/lr are the
+# only variables changing between runs).
+
+base_config: "configs/train_config.yaml"
+
+lora_r_values: [8, 16, 32]
+learning_rates: [1.0e-4, 2.0e-4]
+
+# Primary task metric to headline in results/sweep_summary.md, alongside
+# val loss. Must be one of the keys returned by eval_utils.compute_metrics.
+primary_metric: "department_accuracy"
+
+# Kept small by default so a full 3x2 sweep is a tractable smoke test;
+# raise both once you've confirmed the pipeline works end-to-end.
+num_train_epochs: 1
+eval_limit: 50

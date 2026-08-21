@@ -1,0 +1,54 @@
+# Smoke-test variant of train_config.yaml: ungated model (no HF_TOKEN
+# needed), 1 epoch, W&B disabled (no WANDB_API_KEY set up yet). Used to
+# confirm scripts/train.py runs end-to-end and produces a real adapter for
+# scripts/eval_finetuned.py to test against. Not meant for a real training
+# run — see train_config.yaml for the full 3-epoch/gated-model/W&B config.
+
+run_name: "smoke-run-r16"
+
+model:
+  model_id: "mistralai/Mistral-7B-Instruct-v0.2"
+  max_seq_length: 1024
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+data:
+  train_file: "data/train.jsonl"
+  val_file: "data/val.jsonl"
+
+training:
+  output_dir: "checkpoints"
+  num_train_epochs: 1
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  optim: "paged_adamw_8bit"
+  logging_steps: 10
+  eval_strategy: "steps"
+  eval_steps: 50
+  save_strategy: "steps"
+  save_steps: 50
+  save_total_limit: 2
+  bf16: true
+  seed: 42
+  report_to: "none"
+
+wandb:
+  project: "my-project-2"

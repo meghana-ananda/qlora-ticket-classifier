@@ -1,0 +1,17 @@
+{
+  "run_type": "baseline_pre_finetuning",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "quantization": "4bit_nf4",
+  "val_file": "data/val.jsonl",
+  "n_examples_requested": 20,
+  "elapsed_seconds": 66.6,
+  "metrics": {
+    "n": 20,
+    "n_parsed": 8,
+    "parse_failure_rate": 0.6,
+    "department_accuracy": 1.0,
+    "urgency_f1_macro": 0.3757575757575758,
+    "safety_flag_recall": 0.3333333333333333,
+    "rouge_l_f1": 0.3506164343131889
+  }
+}

@@ -1,0 +1,17 @@
+torch>=2.1.0
+transformers>=4.42.0
+peft>=0.11.0
+trl>=0.9.4
+bitsandbytes>=0.43.1
+accelerate>=0.31.0
+datasets>=2.19.0
+wandb>=0.17.0
+python-dotenv>=1.0.0
+huggingface_hub>=0.23.0
+scikit-learn>=1.4.0
+rouge-score>=0.1.2
+pyyaml>=6.0
+
+# Optional, only needed for scripts/build_dataset.py --llm-provider anthropic
+# (paid alternative to the default free/local Ollama provider):
+# anthropic>=0.34.0
